@@ -1,0 +1,20 @@
+{
+  "paper_commit": "3e80499d091ecf2b9d697d85310bdcc365e6496c",
+  "source_sha256": {
+    "figures/main_submission_style/teaser_v2.pdf": "44b7d40af666ed0e1bb4ed9c977cc0689fd3dcc3521c075ba4582f66080adf55",
+    "figures/main_submission_style/annotation_pipeline_v3.pdf": "d5fdabe533cbedfae2b31f186e4df25c727e607f9bb66a03f5a27ac067aa7981",
+    "figures/main_submission_style/evaluation_pipeline_v2.pdf": "4330617d691e2e71010374700f12ad1539cec3cafaab05df92833b2a4cba192c",
+    "figures/main_submission_style/task_and_correlation.pdf": "a31468218cb41f7bad91784ffca7c4d385d80a37a88a8733077d6cc2438694cf",
+    "figures/main_submission_style/analysis_diagnostics.pdf": "e0fe318b80021e4b3bcfb99cf6783a89b76edf22125657b465215bfb3ded70dd",
+    "figures/main_submission_style/analysis_effort.pdf": "e5fde436a324a8c28b79061df0eedd00e37c8e1bee637884da8c7de5a4812aad",
+    "figures/main_submission_style/analysis_domains.pdf": "e2d9c327f3699514a0591a554c3e97b68fb6ec1cdd8029c10598b2c9e76ad36d",
+    "figures/example_generation.pdf": "7e9177c341bcb568f30b6fa3d9ed92806998d611cb01ebb951207c987a1903ad",
+    "figures/example_editing.pdf": "f192fa155e550d40b4c136d4589b8e9263b8bd523e48c546ff87c9495ad62c2f",
+    "figures/example_captioning.pdf": "7c8473dfdee8473d1c664a5c5bd81de2141853ed3541edf90d78f287afba4ccc",
+    "figures/example_vqa.pdf": "4320ccb2f153febbc284645e08b7b76fa28400eee849519359794cd72fba6043",
+    "figures/example_retrieval.pdf": "6ccdc920f5f1bafd01fe551b339c512f44623b494777aa9bed9b465bef2af885",
+    "figures/data/observed945/model_scores.json": "57fce5f750e2bad39a4196d6ced6ee52025ae6263eb752220ce19ea74d19df50"
+  },
+  "judges": 22,
+  "pairs": 231
+}
