@@ -61,7 +61,7 @@
     <div class="prose">
       <h2>The benchmark</h2>
       <h3>Specific observations, grounded in the output</h3>
-      <p>Human annotators record individual strengths and failures with supporting evidence and explanations. DenseCritic spans three task families and five output types. Explore representative annotated examples below.</p>
+      <p>Human annotators record individual strengths and failures with supporting evidence and explanations. DenseCritic spans three task families and five output types. Explore the worked examples from the paper’s appendix below.</p>
     </div>
     <div class="tabs" role="tablist" aria-label="Annotated example task">
       <button id="tab-generation" role="tab" aria-selected="true" aria-controls="example-panel" tabindex="0" data-example="generation">Generation</button>
@@ -71,9 +71,10 @@
       <button id="tab-retrieval" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="retrieval">Retrieval</button>
     </div>
     <div id="example-panel" class="example-panel" role="tabpanel" aria-labelledby="tab-generation" tabindex="0">
-      <a id="example-link" class="figure-link" href="assets/figures/example-generation.png" target="_blank" rel="noopener"><img id="example-image" src="assets/figures/example-generation.webp" width="2600" height="1177" loading="lazy" alt="An image generation example with the candidate image, original human observations of strengths and failures, and the rating rationale."></a>
+      <a id="example-link" class="figure-link" href="assets/figures/appendix-generation.png" target="_blank" rel="noopener"><img id="example-image" src="assets/figures/appendix-generation.webp" width="2601" height="2733" loading="lazy" alt="Appendix Table S14: image generation, counting shoes and checking a comparative constraint. Human annotations, judge critique, scores, and verification are shown."></a>
     </div>
-    <p class="figure-note">Original annotated examples. Select any figure to view it at full resolution.</p>
+    <p id="example-caption" class="figure-note">Appendix, Table S14 · Supplement page 14. Image generation: counting shoes and checking a comparative constraint.</p>
+    <p class="figure-note">Select an example to open the full-resolution appendix table.</p>
     <div class="prose method-copy">
       <h3>Two complementary questions for the same judge</h3>
       <div class="protocols">
@@ -97,11 +98,11 @@
         <label class="search-label">Find a judge<input id="judge-search" type="search" placeholder="Search model names…" autocomplete="off"></label>
       </div>
       <div class="table-scroll" role="region" aria-label="Judge results; scroll horizontally for all metrics" tabindex="0">
-        <table id="results-table"><caption class="sr-only">DenseCritic judge results in percent. Select a column heading to change the sort.</caption><thead><tr><th scope="col" data-key="name"><button data-sort="name">Judge<span aria-hidden="true"></span></button></th><th scope="col" data-key="dcscore" aria-sort="descending"><button data-sort="dcscore">DCScore<span aria-hidden="true">↓</span></button></th><th scope="col" data-key="pc_f1"><button data-sort="pc_f1">PC-F1<span aria-hidden="true"></span></button></th><th scope="col" data-key="nc_f1"><button data-sort="nc_f1">NC-F1<span aria-hidden="true"></span></button></th><th scope="col" data-key="cja"><button data-sort="cja">CJA<span aria-hidden="true"></span></button></th><th scope="col" data-key="va"><button data-sort="va">VA<span aria-hidden="true"></span></button></th></tr></thead><tbody id="results-body"><tr><td colspan="6">Loading results…</td></tr></tbody></table>
+        <table id="results-table"><caption class="sr-only">DenseCritic judge results from the paper’s Table 3, in percent. Select a column heading to change the sort.</caption><thead><tr><th scope="col" data-key="name"><button data-sort="name">Judge<span aria-hidden="true"></span></button></th><th scope="col" data-key="dcscore" aria-sort="descending"><button data-sort="dcscore">DCScore<span aria-hidden="true">↓</span></button></th><th scope="col" data-key="pc_f1"><button data-sort="pc_f1">PC-F1<span aria-hidden="true"></span></button></th><th scope="col" data-key="nc_f1"><button data-sort="nc_f1">NC-F1<span aria-hidden="true"></span></button></th><th scope="col" data-key="cja"><button data-sort="cja">CJA<span aria-hidden="true"></span></button></th><th scope="col" data-key="va"><button data-sort="va">VA<span aria-hidden="true"></span></button></th><th scope="col" data-key="vja"><button data-sort="vja">VJA<sub>obs</sub><span aria-hidden="true"></span></button></th></tr></thead><tbody id="results-body"><tr><td colspan="7">Loading results…</td></tr></tbody></table>
       </div>
       <p id="results-status" class="table-status" role="status" aria-live="polite"></p>
-      <p class="table-note">All scores are percentages. Overall results pool original counts across task families. Instruction following combines captioning, VQA, and retrieval. A dash indicates an undefined score. Each judge uses its observed valid support.</p>
-      <p class="table-note"><strong>DCScore</strong>: dense critique · <strong>PC-F1 / NC-F1</strong>: positive / negative critique agreement · <strong>CJA</strong>: critique justification accuracy · <strong>VA</strong>: verification accuracy. <a href="data/results.json" download="densecritic-results.json">Download results (JSON)</a></p>
+      <p class="table-note">Reported values from the paper’s Table 3, in percent. Task-family columns report DCScore and VA; pooled overall columns also report critique components and observed VJA. Instruction following combines captioning, VQA, and retrieval. A dash indicates an unavailable score. Each judge uses its observed valid support.</p>
+      <p class="table-note"><strong>DCScore</strong>: dense critique · <strong>PC-F1 / NC-F1</strong>: positive / negative critique agreement · <strong>CJA</strong>: critique justification accuracy · <strong>VA</strong>: verification accuracy · <strong>VJA<sub>obs</sub></strong>: observed verification justification accuracy. <a href="data/results.json" download="densecritic-results.json">Download reported results (JSON)</a></p>
       <noscript><p>The interactive table requires JavaScript. <a href="data/results.json">View the complete results data.</a></p></noscript>
     </div>
   </section>

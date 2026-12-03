@@ -18,7 +18,7 @@ Edit `dist/index.html` for page text and authors. Set public paper, code, and da
 
 ## Refresh from the paper
 
-`scripts/export_paper_assets.py` reads the sibling Overleaf checkout at `../overleaf_papers/densecritic`. Pull Overleaf before exporting. The script renders existing paper figures and exports the current 22-judge results; it never changes the paper, regenerates plots, or edits the appendix. It requires PyMuPDF and Pillow.
+`scripts/export_paper_assets.py` reads the sibling Overleaf checkout at `../overleaf_papers/densecritic`. Pull Overleaf before exporting. The main figures are those included in the paper. The task examples are cropped directly from **Tables S14–S18 in the compiled `paper_supplement.pdf`**; historical standalone gallery files are not used. Interactive results are parsed from **Table 3 in the compiled `main.pdf`**, retaining only the metrics and precision printed there. The script never changes the paper, regenerates plots, or edits the appendix. It requires PyMuPDF and Pillow.
 
 ```sh
 python scripts/export_paper_assets.py

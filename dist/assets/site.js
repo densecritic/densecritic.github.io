@@ -1,21 +1,20 @@
 /* Dependency-free enhancements; figures and research text remain standard HTML. */
 (() => {
   const tabs = [...document.querySelectorAll('[data-example]')];
-  const descriptions = {
-    generation: 'Image generation: the candidate image, original human observations of strengths and failures, and the rating rationale.',
-    editing: 'Image editing: human observations assess the requested change, preservation, and visual quality.',
-    captioning: 'Captioning: human observations assess correctness, detail, and omissions in the candidate caption.',
-    vqa: 'Visual question answering: human observations assess the candidate answer and its reasoning.',
-    retrieval: 'Image retrieval: human observations assess five candidate images and their ordering.'
-  };
+  let examples = {};
   function selectExample(tab) {
     tabs.forEach(t => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
     const task = tab.dataset.example;
+    const source = examples[task];
     const image = document.getElementById('example-image');
-    image.src = `assets/figures/example-${task}.webp`;
-    image.alt = descriptions[task];
-    image.height = task === 'retrieval' ? 1350 : 1177;
-    document.getElementById('example-link').href = `assets/figures/example-${task}.png`;
+    image.src = source?.image || `assets/figures/appendix-${task}.webp`;
+    if (source) {
+      image.alt = `Appendix Table ${source.table}. ${source.title} Original human annotations, judge critique, scores, and verification.`;
+      image.width = source.width;
+      image.height = source.height;
+      document.getElementById('example-caption').textContent = `Appendix, Table ${source.table} · Supplement page ${source.page}. ${source.title}`;
+    }
+    document.getElementById('example-link').href = source?.full_image || `assets/figures/appendix-${task}.png`;
     document.getElementById('example-panel').setAttribute('aria-labelledby', tab.id);
   }
   tabs.forEach((tab, index) => {
@@ -29,6 +28,10 @@
       if (next !== undefined) { event.preventDefault(); tabs[next].focus(); selectExample(tabs[next]); }
     });
   });
+  fetch('data/examples.json').then(r => { if (!r.ok) throw new Error('Example metadata unavailable'); return r.json(); }).then(data => {
+    examples = data;
+    selectExample(tabs.find(tab => tab.getAttribute('aria-selected') === 'true'));
+  }).catch(() => {});
 
   let models = [], sortKey = 'dcscore', descending = true;
   const task = document.getElementById('task-filter');
@@ -36,8 +39,9 @@
   const search = document.getElementById('judge-search');
   const body = document.getElementById('results-body');
   const status = document.getElementById('results-status');
-  const keys = ['dcscore', 'pc_f1', 'nc_f1', 'cja', 'va'];
   function renderResults() {
+    const keys = task.value === 'overall' ? ['dcscore', 'pc_f1', 'nc_f1', 'cja', 'va', 'vja'] : ['dcscore', 'va'];
+    if (sortKey !== 'name' && !keys.includes(sortKey)) { sortKey = 'dcscore'; descending = true; }
     const query = search.value.trim().toLowerCase();
     const visible = models.filter(m => (category.value === 'all' || m.category === category.value) && m.name.toLowerCase().includes(query));
     visible.sort((a, b) => {
@@ -63,8 +67,9 @@
       });
       body.append(row);
     });
-    if (!visible.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = 6; cell.textContent = 'No judges match your search.'; }
+    if (!visible.length) { const row = body.insertRow(); const cell = row.insertCell(); cell.colSpan = keys.length + 1; cell.textContent = 'No judges match your search.'; }
     document.querySelectorAll('#results-table th').forEach(th => {
+      th.hidden = th.dataset.key !== 'name' && !keys.includes(th.dataset.key);
       const selected = th.dataset.key === sortKey;
       if (selected) th.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
       else th.removeAttribute('aria-sort');

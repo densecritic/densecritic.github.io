@@ -8,13 +8,10 @@
     "figures/main_submission_style/analysis_diagnostics.pdf": "e0fe318b80021e4b3bcfb99cf6783a89b76edf22125657b465215bfb3ded70dd",
     "figures/main_submission_style/analysis_effort.pdf": "e5fde436a324a8c28b79061df0eedd00e37c8e1bee637884da8c7de5a4812aad",
     "figures/main_submission_style/analysis_domains.pdf": "e2d9c327f3699514a0591a554c3e97b68fb6ec1cdd8029c10598b2c9e76ad36d",
-    "figures/example_generation.pdf": "7e9177c341bcb568f30b6fa3d9ed92806998d611cb01ebb951207c987a1903ad",
-    "figures/example_editing.pdf": "f192fa155e550d40b4c136d4589b8e9263b8bd523e48c546ff87c9495ad62c2f",
-    "figures/example_captioning.pdf": "7c8473dfdee8473d1c664a5c5bd81de2141853ed3541edf90d78f287afba4ccc",
-    "figures/example_vqa.pdf": "4320ccb2f153febbc284645e08b7b76fa28400eee849519359794cd72fba6043",
-    "figures/example_retrieval.pdf": "6ccdc920f5f1bafd01fe551b339c512f44623b494777aa9bed9b465bef2af885",
-    "figures/data/observed945/model_scores.json": "57fce5f750e2bad39a4196d6ced6ee52025ae6263eb752220ce19ea74d19df50"
+    "paper_supplement.pdf": "38b8bdb6ce9a86bfede05030683f4b9847877ec9becb432850de7fc34962e5de",
+    "main.pdf": "6aa308ac98c9ad8c4a1022efbcfa67a16eebf86bfc5ec871634904976d348865"
   },
   "judges": 22,
-  "pairs": 231
+  "results_source": "main.pdf, Table 3 (printed values only)",
+  "examples_source": "paper_supplement.pdf, Tables S14\u2013S18"
 }

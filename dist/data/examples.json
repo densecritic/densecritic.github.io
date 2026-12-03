@@ -1,0 +1,82 @@
+{
+  "generation": {
+    "width": 2601,
+    "height": 2733,
+    "table": "S14",
+    "page": 14,
+    "title": "Image generation: counting shoes and checking a comparative constraint.",
+    "image": "assets/figures/appendix-generation.webp",
+    "full_image": "assets/figures/appendix-generation.png",
+    "source_pdf": "paper_supplement.pdf",
+    "clip": [
+      54.0,
+      125.79495239257812,
+      558.0,
+      655.3789672851562
+    ]
+  },
+  "editing": {
+    "width": 2601,
+    "height": 3189,
+    "table": "S15",
+    "page": 15,
+    "title": "Image editing: changing one chart segment while preserving the others.",
+    "image": "assets/figures/appendix-editing.webp",
+    "full_image": "assets/figures/appendix-editing.png",
+    "source_pdf": "paper_supplement.pdf",
+    "clip": [
+      54.0,
+      88.22598266601562,
+      558.0,
+      706.3390502929688
+    ]
+  },
+  "captioning": {
+    "width": 2601,
+    "height": 2396,
+    "table": "S16",
+    "page": 16,
+    "title": "Single-image captioning: accurate foreground, omitted setting.",
+    "image": "assets/figures/appendix-captioning.webp",
+    "full_image": "assets/figures/appendix-captioning.png",
+    "source_pdf": "paper_supplement.pdf",
+    "clip": [
+      54.0,
+      88.22598266601562,
+      558.0,
+      552.572998046875
+    ]
+  },
+  "vqa": {
+    "width": 2601,
+    "height": 3134,
+    "table": "S17",
+    "page": 17,
+    "title": "Visual question answering: matching parts by their functional role.",
+    "image": "assets/figures/appendix-vqa.webp",
+    "full_image": "assets/figures/appendix-vqa.png",
+    "source_pdf": "paper_supplement.pdf",
+    "clip": [
+      54.0,
+      88.22598266601562,
+      558.0,
+      695.653076171875
+    ]
+  },
+  "retrieval": {
+    "width": 2601,
+    "height": 3201,
+    "table": "S18",
+    "page": 18,
+    "title": "Retrieval: preserving the subject while changing its appearance.",
+    "image": "assets/figures/appendix-retrieval.webp",
+    "full_image": "assets/figures/appendix-retrieval.png",
+    "source_pdf": "paper_supplement.pdf",
+    "clip": [
+      54.0,
+      88.22598266601562,
+      558.0,
+      708.5330810546875
+    ]
+  }
+}
