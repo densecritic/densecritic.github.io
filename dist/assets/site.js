@@ -84,7 +84,7 @@
     descending = key === sortKey ? !descending : key !== 'name'; sortKey = key; renderResults();
   }));
   fetch('data/results.json').then(response => { if (!response.ok) throw new Error('Results unavailable'); return response.json(); }).then(data => { models = data; renderResults(); }).catch(() => {
-    body.rows[0].cells[0].textContent = 'Results could not be loaded. Please refresh the page or download the JSON below.';
+    body.rows[0].cells[0].textContent = 'Results could not be loaded. Please refresh the page.';
   });
 
   fetch('data/site.json').then(r => r.ok ? r.json() : null).then(config => {
