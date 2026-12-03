@@ -14,7 +14,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/sections.css">
+  <script src="assets/site.js?v=20261203-layout" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -33,11 +34,11 @@
     <a class="resource pending" aria-disabled="true" data-resource="code" title="Code release coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code <span class="soon">coming soon</span></a>
     <a class="resource pending" aria-disabled="true" data-resource="data" title="Dataset release coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>Dataset <span class="soon">coming soon</span></a>
   </div>
-  <nav class="section-links" aria-label="On this page"><a href="#abstract">Abstract</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#findings">Findings</a><a href="#citation">BibTeX</a></nav>
+  <nav class="section-links" aria-label="On this page"><a href="#abstract">Abstract</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#findings">Analysis</a><a href="#citation">BibTeX</a><a href="#examples">Examples</a></nav>
 </header>
 
 <main id="main">
-  <section class="teaser wrap" aria-label="DenseCritic overview">
+  <section class="teaser wrap" aria-label="DenseCritic overview" data-paper-figure="1">
     <a class="figure-link" href="assets/figures/teaser.png" target="_blank" rel="noopener" aria-label="Open the DenseCritic overview at full resolution"><img src="assets/figures/teaser.webp" width="2600" height="746" fetchpriority="high" alt="DenseCritic evaluates independent critique and targeted verification across five visual tasks, showing how judges with similar scores can identify different failures."></a>
     <p class="teaser-caption">Beyond <strong>how much a judge agrees</strong>—measure <strong>what it notices, misses, and explains.</strong></p>
   </section>
@@ -58,40 +59,18 @@
   </section>
 
   <section class="section wrap" id="benchmark">
-    <div class="prose">
-      <h2>The benchmark</h2>
-      <h3>Specific observations, grounded in the output</h3>
-      <p>Human annotators record individual strengths and failures with supporting evidence and explanations. DenseCritic spans three task families and five output types. Explore the worked examples from the paper’s appendix below.</p>
-    </div>
-    <div class="tabs" role="tablist" aria-label="Annotated example task">
-      <button id="tab-generation" role="tab" aria-selected="true" aria-controls="example-panel" tabindex="0" data-example="generation">Generation</button>
-      <button id="tab-editing" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="editing">Editing</button>
-      <button id="tab-captioning" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="captioning">Captioning</button>
-      <button id="tab-vqa" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="vqa">VQA</button>
-      <button id="tab-retrieval" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="retrieval">Retrieval</button>
-    </div>
-    <div id="example-panel" class="example-panel" role="tabpanel" aria-labelledby="tab-generation" tabindex="0">
-      <a id="example-link" class="figure-link" href="assets/figures/appendix-generation.png" target="_blank" rel="noopener"><img id="example-image" src="assets/figures/appendix-generation.webp" width="2601" height="2733" loading="lazy" alt="Appendix Table S14: image generation, counting shoes and checking a comparative constraint. Human annotations, judge critique, scores, and verification are shown."></a>
-    </div>
-    <p id="example-caption" class="figure-note">Appendix, Table S14 · Supplement page 14. Image generation: counting shoes and checking a comparative constraint.</p>
-    <p class="figure-note">Select an example to open the full-resolution appendix table.</p>
-    <div class="prose method-copy">
-      <h3>Two complementary questions for the same judge</h3>
-      <div class="protocols">
-        <div><h4>Can it discover the issue?</h4><p><strong>Freeform critique.</strong> The judge independently identifies what went right and wrong. PC-F1 and NC-F1 measure agreement with human-observed strengths and failures; CJA measures the correctness of explanations for matched negative observations. DCScore summarizes critique quality.</p></div>
-        <div><h4>Can it recognize the issue when asked?</h4><p><strong>Question-based verification.</strong> The same human observations become targeted questions. Verification Accuracy (VA) tests prompted recognition; observed Verification Justification Accuracy (VJA) assesses explanations for correctly recognized failures.</p></div>
-      </div>
-    </div>
-    <figure>
-      <a class="figure-link" href="assets/figures/evaluation-pipeline.png" target="_blank" rel="noopener"><img src="assets/figures/evaluation-pipeline.webp" loading="lazy" width="2600" height="885" alt="Evaluation pipeline contrasting independent discovery in freeform critique with prompted recognition through question-based verification."></a>
-      <figcaption>Independent discovery and prompted recognition use the same human-annotated strengths and failures.</figcaption>
-    </figure>
-    <details class="construction"><summary>How the benchmark is constructed</summary><p>We curate naturally occurring candidate outputs from 56 source datasets or image collections, clarify task instructions, and collect human observations. A separate reviewer checks annotation correctness and completeness.</p><a class="figure-link" href="assets/figures/annotation-pipeline.png" target="_blank" rel="noopener"><img src="assets/figures/annotation-pipeline.webp" loading="lazy" width="2600" height="869" alt="Candidate collection, instruction refinement, human annotation, and review in the DenseCritic construction pipeline."></a></details>
+    <div class="prose"><h2>The benchmark</h2><p>DenseCritic covers image generation, editing, and instruction following: captioning, visual question answering, and retrieval. Human annotators identify specific strengths and failures, with evidence and explanations.</p></div>
+    <figure class="benchmark-overview" data-paper-figure="2"><a class="figure-link" href="assets/figures/task-examples.png" target="_blank" rel="noopener"><img src="assets/figures/task-examples.webp" width="2600" height="1488" loading="lazy" alt="Dense critique examples across generation, editing, captioning, visual question answering, and retrieval, as shown in the main paper."></a><figcaption>Dense critique across five output types: original human observations identify what went right and what went wrong.</figcaption></figure>
+    <div class="prose subsection-intro"><h3>From candidate outputs to human observations</h3><p>We curate naturally occurring outputs from 56 source datasets or image collections, clarify instructions, and collect individual human observations. A separate reviewer checks correctness and completeness.</p></div>
+    <figure data-paper-figure="3"><a class="figure-link" href="assets/figures/annotation-pipeline.png" target="_blank" rel="noopener"><img src="assets/figures/annotation-pipeline.webp" width="2600" height="869" loading="lazy" alt="Data construction: candidate collection, instruction refinement, human annotation, and review."></a><figcaption>The data-construction pipeline, illustrated with a book-cover caption.</figcaption></figure>
+    <div class="prose subsection-intro"><h3>Two complementary evaluations</h3><div class="protocols"><div><h4>Can it discover the issue?</h4><p><strong>Freeform critique</strong> tests independent discovery and justification. PC-F1 and NC-F1 measure agreement with human-observed strengths and failures; CJA measures the correctness of explanations.</p></div><div><h4>Can it recognize the issue when asked?</h4><p><strong>Question-based verification</strong> tests prompted recognition using the same human observations. VA measures correct recognition; observed VJA assesses explanations for correctly recognized failures.</p></div></div></div>
+    <figure data-paper-figure="4"><a class="figure-link" href="assets/figures/evaluation-pipeline.png" target="_blank" rel="noopener"><img src="assets/figures/evaluation-pipeline.webp" width="2600" height="885" loading="lazy" alt="Freeform critique and question-based verification applied to the same human reference."></a><figcaption>Independent discovery and prompted recognition use the same human-annotated strengths and failures.</figcaption></figure>
   </section>
 
   <section class="section soft" id="results">
     <div class="wrap">
       <div class="prose"><h2>Results across 22 judges</h2><p>The strongest critic is not necessarily the strongest verifier. Compare proprietary, general-purpose open-weight, and specialized judges using the same results as the paper.</p></div>
+      <figure class="results-overview" data-paper-figure="5"><a class="figure-link" href="assets/figures/task-correlation.png" target="_blank" rel="noopener"><img src="assets/figures/task-correlation.webp" width="2600" height="967" loading="lazy" alt="Task-wise critique profiles and correlations: DCScore versus VA across 21 judges, and PC-F1 versus NC-F1 across 22 judges."></a><figcaption>Ten representative task profiles, with correlations over all judges with defined scores.</figcaption></figure>
       <div class="table-controls">
         <label>Task family<select id="task-filter"><option value="overall">Pooled overall</option><option value="generation">Generation</option><option value="editing">Editing</option><option value="captioning">Instruction following</option></select></label>
         <label>Judge family<select id="category-filter"><option value="all">All judges</option><option>Proprietary</option><option>Open-weight</option><option>Specialized</option></select></label>
@@ -107,16 +86,17 @@
     </div>
   </section>
 
-  <section class="section wrap" id="findings">
-    <div class="prose"><h2>What aggregate scores miss</h2><h3>Similar scores, different failures</h3><p>Across all <strong>231 judge pairs</strong>, comparisons use shared valid examples and eligible human-annotated failures. Among the <strong>26 pairs</strong> within two paired DCScore points, a median of <strong>23.8%</strong> of eligible failures is found by only one judge. Similar scores can hide different balances between selective criticism and failure coverage.</p></div>
-    <figure class="narrow-figure"><a class="figure-link" href="assets/figures/diagnostics.png" target="_blank" rel="noopener"><img src="assets/figures/diagnostics.webp" loading="lazy" width="2600" height="1521" alt="Three near-scoring judge pairs have different failure precision and recall, and disagree on which human-annotated failures they identify."></a><figcaption>Each illustrated pair is evaluated on its shared examples. Coverage partitions failures found by both, one, or neither judge.</figcaption></figure>
-    <div class="prose"><h3>Recognizing a property is different from discovering it</h3><p>Critique and verification produce different model rankings. Across judges with defined scores, DCScore and VA are positively associated (<em>r</em> = 0.91, <em>ρ</em> = 0.80; 21 judges), but a correct answer to a targeted question does not establish comprehensive independent diagnosis.</p></div>
-    <figure><a class="figure-link" href="assets/figures/task-correlation.png" target="_blank" rel="noopener"><img src="assets/figures/task-correlation.webp" loading="lazy" width="2600" height="967" alt="Task-wise critique profiles and correlations: DCScore versus VA across 21 judges and PC-F1 versus NC-F1 across 22 judges."></a><figcaption>Ten representative task profiles are shown at left; correlations retain every judge with defined scores.</figcaption></figure>
-    <div class="analysis-grid">
-      <article><h3>More reasoning is not a uniform improvement</h3><p>Low, medium, and high reasoning effort produce judge- and task-dependent changes in critique quality on matched examples.</p><a class="figure-link" href="assets/figures/effort.png" target="_blank" rel="noopener"><img src="assets/figures/effort.webp" loading="lazy" width="2600" height="1367" alt="Four judges at low, medium, and high reasoning effort across generation, editing, and instruction following."></a></article>
-      <article><h3>Capabilities vary across facets and domains</h3><p>Overall rankings do not capture differences across visual facets. Domain means also vary with the benchmark’s sample sizes and task mixtures.</p><a class="figure-link" href="assets/figures/domains.png" target="_blank" rel="noopener"><img src="assets/figures/domains.webp" loading="lazy" width="2600" height="1521" alt="Facet radar plot for six representative judges and highest- and lowest-scoring domains, averaged across all 22 judges."></a></article>
+  <section class="section wrap analysis-section" id="findings">
+    <div class="prose"><h2>What aggregate scores miss</h2><p class="section-lead">Similar rankings can conceal different failures, and capabilities vary across tasks and visual properties.</p></div>
+    <article class="analysis-feature" data-paper-figure="6">
+      <div class="analysis-copy"><p class="analysis-kicker">Failure detection</p><h3>Similar scores.<br>Different failures.</h3><p>Across 231 judge pairs, comparisons use shared valid examples and eligible human failures. Among 26 near-scoring pairs, a median of <strong>23.8%</strong> of eligible failures is found by only one judge.</p><p class="analysis-footnote">Near-scoring pairs differ by at most two paired DCScore points.</p></div>
+      <a class="figure-link" href="assets/figures/diagnostics.png" target="_blank" rel="noopener"><img src="assets/figures/diagnostics.webp" width="2600" height="1521" loading="lazy" alt="Three near-scoring judge pairs differ in precision, recall, and the failures they identify."></a>
+    </article>
+    <div class="analysis-pair">
+      <article class="analysis-tile" data-paper-figure="7"><p class="analysis-kicker">Reasoning effort</p><h3>More thinking is not a uniform gain</h3><p>Low, medium, and high effort produce judge- and task-dependent changes on matched examples.</p><a class="figure-link" href="assets/figures/effort.png" target="_blank" rel="noopener"><img src="assets/figures/effort.webp" width="2600" height="1367" loading="lazy" alt="Reasoning-effort results for four judges across generation, editing, and instruction following."></a></article>
+      <article class="analysis-tile" data-paper-figure="8"><p class="analysis-kicker">Facets and domains</p><h3>Overall rankings hide variation</h3><p>Performance varies across visual facets and content domains, with uneven sample sizes and task mixtures.</p><a class="figure-link" href="assets/figures/domains.png" target="_blank" rel="noopener"><img src="assets/figures/domains.webp" width="2600" height="1521" loading="lazy" alt="Facet radar profiles for six judges and highest- and lowest-scoring domains, averaged across all 22 judges."></a></article>
     </div>
-    <aside class="interpretation"><strong>Interpreting the benchmark.</strong> Results measure agreement with the available human observations, rather than exhaustive visual correctness. Conditional justification scores apply to their eligible subsets; uneven category sizes and task mixtures limit causal interpretations.</aside>
+    <p class="analysis-caution">Results measure agreement with the available human observations. Conditional justification scores apply to their eligible subsets; category differences do not establish intrinsic domain difficulty.</p>
   </section>
 
   <section class="section soft" id="citation"><div class="wrap">
@@ -129,6 +109,22 @@
   year   = {2026}
 }</code></pre><p id="copy-status" class="table-status" role="status" aria-live="polite"></p>
   </div></section>
+  <section class="section wrap examples-section" id="examples">
+    <div class="prose"><h2>See what the judges notice</h2><p class="section-lead">Explore the worked examples from the appendix: the same inputs, human observations, judge critiques, and verification checks, arranged for the web.</p></div>
+    <div class="tabs" role="tablist" aria-label="Example task">
+      <button id="tab-generation" role="tab" aria-selected="true" aria-controls="example-panel" tabindex="0" data-example="generation">Generation</button>
+      <button id="tab-editing" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="editing">Editing</button>
+      <button id="tab-captioning" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="captioning">Captioning</button>
+      <button id="tab-vqa" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="vqa">VQA</button>
+      <button id="tab-retrieval" role="tab" aria-selected="false" aria-controls="example-panel" tabindex="-1" data-example="retrieval">Retrieval</button>
+    </div>
+    <div id="example-panel" class="example-workbench" role="tabpanel" aria-labelledby="tab-generation">
+      <div class="example-heading"><h3 id="example-title">Counting shoes and checking a comparative constraint</h3><p id="example-judge">Judge: Qwen3.5-4B</p></div>
+      <div class="worked-layout"><div id="example-media" class="example-media"></div><div class="example-feedback"><div class="example-views" role="tablist" aria-label="Evaluation view"><button id="view-critique" role="tab" aria-selected="true" aria-controls="worked-detail" data-example-view="critique">Critique</button><button id="view-verification" role="tab" aria-selected="false" aria-controls="worked-detail" tabindex="-1" data-example-view="verification">Verification</button></div><div id="worked-detail" role="tabpanel" aria-labelledby="view-critique"><p>Loading example…</p></div></div></div>
+      <div id="example-scores" class="example-scores" aria-label="Example scores"></div>
+    </div>
+    <p class="example-note">Observations and checks are selected excerpts; scores use the complete example. Expand longer feedback to read it in full.</p>
+  </section>
 </main>
 <footer class="wrap"><p>DenseCritic · 2026</p><p>Website design inspired by <a href="https://ocelot-robot.github.io/">OCELOT</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p></footer>
 </body>

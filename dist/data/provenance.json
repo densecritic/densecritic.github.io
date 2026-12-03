@@ -2,6 +2,7 @@
   "paper_commit": "3e80499d091ecf2b9d697d85310bdcc365e6496c",
   "source_sha256": {
     "figures/main_submission_style/teaser_v2.pdf": "44b7d40af666ed0e1bb4ed9c977cc0689fd3dcc3521c075ba4582f66080adf55",
+    "figures/main_submission_style/annotation_examples.pdf": "35c1c882537c9171d6ab0486663f8476a1c9448c0376b247fd6e096d24af0b46",
     "figures/main_submission_style/annotation_pipeline_v3.pdf": "d5fdabe533cbedfae2b31f186e4df25c727e607f9bb66a03f5a27ac067aa7981",
     "figures/main_submission_style/evaluation_pipeline_v2.pdf": "4330617d691e2e71010374700f12ad1539cec3cafaab05df92833b2a4cba192c",
     "figures/main_submission_style/task_and_correlation.pdf": "a31468218cb41f7bad91784ffca7c4d385d80a37a88a8733077d6cc2438694cf",

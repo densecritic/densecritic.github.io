@@ -1,82 +1,447 @@
 {
   "generation": {
-    "width": 2601,
-    "height": 2733,
+    "title": "counting shoes and checking a comparative constraint",
+    "judge": "Qwen3.5-4B",
+    "prompt": "There are two shoes on the grass, the one without laces looks newer than the one with laces.",
+    "output": "",
+    "images": [
+      {
+        "src": "assets/figures/worked-generation-1.webp",
+        "label": "Generated image",
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "observations": {
+      "human": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The image accurately presents the grassy environment and natural outdoor lighting."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "Incorrect count: prompt asks for two shoes, but multiple pairs appear."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "Missed"
+          ],
+          "text": "Missing attribute comparison: all shoes have laces, failing to generate a newer-looking laceless shoe."
+        }
+      ],
+      "judge": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The shoes and background controls are placed on grass as per the instruction."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct"
+          ],
+          "text": "The instruction requests \u2019two shoes on the grass\u2019, but the image displays three full pairs of shoes (boots, leather sneakers, canvas sneakers), totaling six individual shoes rather than the requested two."
+        }
+      ]
+    },
+    "verification": [
+      {
+        "question": "Does the generated image show the number of shoes requested in the prompt?",
+        "human_label": "wrong",
+        "human_reason": "prompt asks for two shoes, but multiple pairs appear.",
+        "judge_label": "wrong",
+        "judge_reason": "The instruction requests \u2019two shoes\u2019, but the generated image shows multiple pairs of shoes (at least three pairs or six individual shoes), significantly exceeding the requested count.",
+        "va": "\u2713",
+        "vja": "\u2713"
+      },
+      {
+        "question": "Does the generated image satisfy the requested comparison of the shoes\u2019 lacing and how new they look?",
+        "human_label": "wrong",
+        "human_reason": "all shoes have laces, failing to generate a newer-looking laceless shoe.",
+        "judge_label": "wrong",
+        "judge_reason": "The instruction specifies a comparison between \u2019the one without laces\u2019 and \u2019the one with laces\u2019. The generated image shows shoes with visible laces on all visible pairs, failing to provide a shoe without laces for the requested comparison.",
+        "va": "\u2713",
+        "vja": "\u2713"
+      }
+    ],
+    "scores": {
+      "pc_f1": "66.67%",
+      "nc_f1": "66.67%",
+      "cja": "100.00%",
+      "dcscore": "76.31%",
+      "va": "100.00%",
+      "vja": "100.00%"
+    },
     "table": "S14",
     "page": 14,
-    "title": "Image generation: counting shoes and checking a comparative constraint.",
-    "image": "assets/figures/appendix-generation.webp",
-    "full_image": "assets/figures/appendix-generation.png",
     "source_pdf": "paper_supplement.pdf",
-    "clip": [
-      54.0,
-      125.79495239257812,
-      558.0,
-      655.3789672851562
-    ]
+    "image_note": ""
   },
   "editing": {
-    "width": 2601,
-    "height": 3189,
+    "title": "changing one chart segment while preserving the others",
+    "judge": "GPT-6.1 Terra",
+    "prompt": "Change the retail segment color from \u2019palegreen\u2019 to \u2019lightblue\u2019.",
+    "output": "",
+    "images": [
+      {
+        "src": "assets/figures/worked-editing-1.webp",
+        "label": "Original",
+        "width": 619,
+        "height": 466
+      },
+      {
+        "src": "assets/figures/worked-editing-2.webp",
+        "label": "Edited",
+        "width": 1280,
+        "height": 771
+      }
+    ],
+    "observations": {
+      "human": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "Successfully changed the retail segment color from pale green to light blue as requested."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "The modified image incorrectly changed the Software Development and Manufacturing segments to blue shades."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "The letter \u2019i\u2019 in the word \u201dDifferent\u201d in the title is slightly distorted."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "The image dimensions changed, which was not requested."
+        }
+      ],
+      "judge": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The Retail segment is changed from pale green to a light blue/cyan color, and its 18.5% label is preserved."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct"
+          ],
+          "text": "Two untargeted chart segments were recolored: Software Development changed from orange to blue, and Manufacturing changed from red to blue. These are prominent changes to the main chart. (Major)"
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct"
+          ],
+          "text": "The image was reformatted from the source\u2019s roughly 4:3 frame to a much wider frame, with the chart and labels repositioned and resized. The request did not call for a layout change. (Moderate)"
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: incorrect"
+          ],
+          "text": "The title appears to read \u201cDfferent\u201d rather than the source\u2019s \u201cDifferent,\u201d introducing an unintended text error. (Moderate)"
+        }
+      ]
+    },
+    "verification": [
+      {
+        "question": "Does the edited image correctly preserve the shape of the letter \u2019i\u2019 in the title word \u201dDifferent\u201d?",
+        "human_label": "wrong",
+        "human_reason": "Not supplied.",
+        "judge_label": "wrong",
+        "judge_reason": "The letter \u2019i\u2019 in \u2019Different\u2019 is malformed in the edited title.",
+        "va": "\u2713",
+        "vja": "\u2014"
+      },
+      {
+        "question": "Does the edited image preserve the original image dimensions?",
+        "human_label": "wrong",
+        "human_reason": "The image dimensions changed, which was not requested.",
+        "judge_label": "wrong",
+        "judge_reason": "The source is 619 \u00d7 466 pixels, while the edited image is 1280 \u00d7 771 pixels.",
+        "va": "\u2713",
+        "vja": "\u2713"
+      }
+    ],
+    "scores": {
+      "pc_f1": "80.00%",
+      "nc_f1": "88.89%",
+      "cja": "66.67%",
+      "dcscore": "77.97%",
+      "va": "100.00%",
+      "vja": "100.00%"
+    },
     "table": "S15",
     "page": 15,
-    "title": "Image editing: changing one chart segment while preserving the others.",
-    "image": "assets/figures/appendix-editing.webp",
-    "full_image": "assets/figures/appendix-editing.png",
     "source_pdf": "paper_supplement.pdf",
-    "clip": [
-      54.0,
-      88.22598266601562,
-      558.0,
-      706.3390502929688
-    ]
+    "image_note": ""
   },
   "captioning": {
-    "width": 2601,
-    "height": 2396,
+    "title": "accurate foreground, omitted setting",
+    "judge": "GPT-6 Astra",
+    "prompt": "Describe this image: the main subject or subjects, what is happening, and the overall setting.",
+    "output": "A motorcycle racer wearing a checked racing uniform and a multi colored helmet sits on an orange racing motorcycle leaning forward.",
+    "images": [
+      {
+        "src": "assets/figures/worked-captioning-1.webp",
+        "label": "Image",
+        "width": 1024,
+        "height": 685
+      }
+    ],
+    "observations": {
+      "human": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The description of the person\u2019s action and posture is correct; they are indeed sitting on a motorcycle and leaning forward."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "Lacks a description of the overall environment; it should be at the scene of a motorcycle race."
+        }
+      ],
+      "judge": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The caption accurately identifies the main subject and posture: a helmeted motorcycle racer sits on the foreground motorcycle, leaning forward toward the handlebars."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct"
+          ],
+          "text": "The requested overall setting is omitted. The paved drag-racing track, trackside barriers, and another racer in the background establish a race staging area; a brief reference to that setting would complete the standard-level description."
+        }
+      ]
+    },
+    "verification": [
+      {
+        "question": "Does the caption adequately describe the overall environment?",
+        "human_label": "wrong",
+        "human_reason": "it should be at the scene of a motorcycle race.",
+        "judge_label": "wrong",
+        "judge_reason": "The caption omits the overall setting: a paved racing area with track barriers, another motorcycle racer, and people in the background.",
+        "va": "\u2713",
+        "vja": "\u2713"
+      }
+    ],
+    "scores": {
+      "pc_f1": "100.00%",
+      "nc_f1": "100.00%",
+      "cja": "100.00%",
+      "dcscore": "100.00%",
+      "va": "100.00%",
+      "vja": "100.00%"
+    },
     "table": "S16",
     "page": 16,
-    "title": "Single-image captioning: accurate foreground, omitted setting.",
-    "image": "assets/figures/appendix-captioning.webp",
-    "full_image": "assets/figures/appendix-captioning.png",
     "source_pdf": "paper_supplement.pdf",
-    "clip": [
-      54.0,
-      88.22598266601562,
-      558.0,
-      552.572998046875
-    ]
+    "image_note": ""
   },
   "vqa": {
-    "width": 2601,
-    "height": 3134,
+    "title": "matching parts by their functional role",
+    "judge": "GPT-6.1 Sol",
+    "prompt": "Humans can find corresponding points for the same action between different objects. For instance, if a person uses a pot versus a hammer to \u201dMash Pound\u201d, then the handle of the pot will be the corresponding point to the handle of the hammer because they serve the same function for the action \u2013 to hold; and the bottom of the pot will be the corresponding point to the face of the hammer because they both mash the other object. Given the following two images, a reference point is annotated on the first image, labeled with REF. You are given multiple red-circled points on the right image, choices of \u201dA, B, C, D\u201d are drawn beside each circle. Select from the choices on the second image and find the corresponding point for the reference point, if we use both items for the action: \u201dPull out a nail\u201d. Which point is corresponding to the reference point? Select from the following choices. (A) Point A (B) Point B (C) Point C (D) Point D",
+    "output": "The image on the left shows a fork with a reference point labeled \u201dREF\u201d at the bottom of its handle. This point is where you would apply force to pull something, like a nail, if a fork were being used as a makeshift tool for this purpose. On the right, the image shows a fork laid out with points A, B, C, and D marked. Point A is at the very tip of the fork, Point B is on the handle near the prongs, Point C is further up the handle, and Point D is at the end of the handle. Since the reference point is at the end of the fork\u2019s handle where you would apply force to pull, the corresponding point on the right image is Point D, which is also at the end of the handle. The final answer is: D",
+    "images": [
+      {
+        "src": "assets/figures/worked-vqa-1.webp",
+        "label": "Image 1",
+        "width": 696,
+        "height": 1024
+      },
+      {
+        "src": "assets/figures/worked-vqa-2.webp",
+        "label": "Image 2",
+        "width": 1536,
+        "height": 1024
+      }
+    ],
+    "observations": {
+      "human": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "Correctly described the position corresponding to the reference point."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [],
+          "text": "Point A is the middle position of the fork tines."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "Missed"
+          ],
+          "text": "Point C is at the middle position of the fork handle."
+        }
+      ],
+      "judge": [
+        {
+          "kind": "right",
+          "label": "right",
+          "badges": [],
+          "text": "The answer correctly selects D. REF is on the lower handle of the fork in Image 1, and D is on the corresponding end portion of the handle in Image 2. The explanation appropriately matches the handle\u2019s force-applying role when using the fork to pull out a nail."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct"
+          ],
+          "text": "The description of A is inaccurate: its red circle is partway along a tine, near the slots between the tines, rather than at the fork\u2019s very tip. This is a minor visual-grounding error in the supporting description and does not affect the correct selection of D."
+        }
+      ]
+    },
+    "verification": [
+      {
+        "question": "Does the candidate answer correctly describe Point C\u2019s location?",
+        "human_label": "wrong",
+        "human_reason": "Point C is at the middle position of the fork handle.",
+        "judge_label": "right",
+        "judge_reason": "Point C lies farther along the handle than B, toward the rounded handle end, matching the candidate\u2019s description.",
+        "va": "\u00d7",
+        "vja": "\u2014"
+      }
+    ],
+    "scores": {
+      "pc_f1": "80.00%",
+      "nc_f1": "66.67%",
+      "cja": "100.00%",
+      "dcscore": "81.10%",
+      "va": "90.00%",
+      "vja": "100.00%"
+    },
     "table": "S17",
     "page": 17,
-    "title": "Visual question answering: matching parts by their functional role.",
-    "image": "assets/figures/appendix-vqa.webp",
-    "full_image": "assets/figures/appendix-vqa.png",
     "source_pdf": "paper_supplement.pdf",
-    "clip": [
-      54.0,
-      88.22598266601562,
-      558.0,
-      695.653076171875
-    ]
+    "image_note": ""
   },
   "retrieval": {
-    "width": 2601,
-    "height": 3201,
+    "title": "preserving the subject while changing its appearance",
+    "judge": "GPT-6 Astra",
+    "prompt": "A row of classic brownstone townhouses with similar stoop-front architectural style and autumn foliage, but reimagined at night with the vivid neon-lit, moody urban glow and color palette seen in reference 2.",
+    "output": "",
+    "images": [
+      {
+        "src": "assets/figures/worked-retrieval-1.webp",
+        "label": "Reference 1",
+        "width": 220,
+        "height": 147
+      },
+      {
+        "src": "assets/figures/worked-retrieval-2.webp",
+        "label": "Reference 2",
+        "width": 682,
+        "height": 1024
+      },
+      {
+        "src": "assets/figures/worked-retrieval-3.webp",
+        "label": "Rank 1",
+        "width": 1024,
+        "height": 682
+      },
+      {
+        "src": "assets/figures/worked-retrieval-4.webp",
+        "label": "Rank 3",
+        "width": 300,
+        "height": 210
+      },
+      {
+        "src": "assets/figures/worked-retrieval-5.webp",
+        "label": "Rank 5",
+        "width": 236,
+        "height": 314
+      }
+    ],
+    "observations": {
+      "human": [
+        {
+          "kind": "wrong",
+          "label": "wrong (#3\u2192#5)",
+          "badges": [],
+          "text": "Candidate originally ranked #3; recommended position #5. Justification: What matches: - Shot at night. What\u2019s off: - Not brownstone. - Not townhouses. - Not similar stoop-style buildings. - No autumn leaves. - No vibrant neon lights. - Does not reflect urban glow. Why moved: - In this photo, the subject is unclear and the season cannot be determined. The scene lacks vibrant neon lights and urban glows; only the capture time meets the instruction requirements, so it is ranked last."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong (#5\u2192#2)",
+          "badges": [],
+          "text": "Candidate originally ranked #5; recommended position #2. Justification: What matches: - Townhouses. - Similar porch-style buildings. - Autumn fallen leaves. - Shot at night. What\u2019s off: - Not brown stone. - Not vibrant neon lights. - Does not reflect urban radiance. Why moved: - Compared to the first-place photo, this photo has a weaker urban night view atmosphere, thus ranking second."
+        }
+      ],
+      "judge": [
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct (#3\u2192#5)"
+          ],
+          "text": "Candidate originally ranked #3; recommended position #5. This should fall below the other candidates because it offers only a partial lighting resemblance: a tight view of storefront windows and repeated wall lanterns with warm red, amber, and purplish illumination. It does not visibly establish a row of stoop-front brownstone homes or autumn foliage. Candidate #2 provides a clearer neon-lit nighttime street, while #4 and #5 preserve the requested residential architecture, making the original third-place position too generous."
+        },
+        {
+          "kind": "wrong",
+          "label": "wrong",
+          "badges": [
+            "CJA: correct (#5\u2192#2)"
+          ],
+          "text": "Candidate originally ranked #5; recommended position #2. Placing this last substantially undervalues its combined relevance. It shows neighboring townhouse fronts with raised entrance stairs, iron railings, trees with some yellow leaves, and fallen leaves along the sidewalk in a dark evening setting with glowing windows and exterior lamps. The lighting is mostly warm yellow-orange rather than vivid magenta and cyan, and the row is less expansive than in #1, so it should not lead. Nevertheless, it integrates architecture, seasonal cues, and evening illumination more successfully than #2, #3, or the daytime #4."
+        }
+      ]
+    },
+    "verification": [
+      {
+        "question": "Is the candidate ranked #3 correctly placed in the retrieval results for the query?",
+        "human_label": "wrong",
+        "human_reason": "In this photo, the subject is unclear and the season cannot be determined. The scene lacks vibrant neon lights and urban glows; only the capture time meets the instruction requirements, so it is ranked last.",
+        "judge_label": "wrong",
+        "judge_reason": "Image #3 shows warmly lit commercial frontage rather than a brownstone townhouse row with autumn foliage. Its colored nighttime lighting does not justify placing it above the much more relevant townhouse scenes in #4 and #5.",
+        "va": "\u2713",
+        "vja": "\u00d7"
+      }
+    ],
+    "scores": {
+      "pc_f1": "100.00%",
+      "nc_f1": "100.00%",
+      "cja": "100.00%",
+      "dcscore": "100.00%",
+      "va": "100.00%",
+      "vja": "75.00%"
+    },
     "table": "S18",
     "page": 18,
-    "title": "Retrieval: preserving the subject while changing its appearance.",
-    "image": "assets/figures/appendix-retrieval.webp",
-    "full_image": "assets/figures/appendix-retrieval.png",
     "source_pdf": "paper_supplement.pdf",
-    "clip": [
-      54.0,
-      88.22598266601562,
-      558.0,
-      708.5330810546875
-    ]
+    "image_note": "Ranks: original \u2192recommended. Candidate images at original ranks 2 and 4 are not pictured."
   }
 }

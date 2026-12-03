@@ -3,11 +3,13 @@ from pathlib import Path
 import hashlib,json,re,subprocess
 import pymupdf
 from PIL import Image
+from export_web_examples import export_example
 ROOT=Path(__file__).resolve().parents[1]
 PAPER=ROOT.parent/'overleaf_papers/densecritic'
 OUT=ROOT/'dist'
 FIGURES={
  'teaser': 'main_submission_style/teaser_v2.pdf',
+ 'task-examples': 'main_submission_style/annotation_examples.pdf',
  'annotation-pipeline': 'main_submission_style/annotation_pipeline_v3.pdf',
  'evaluation-pipeline': 'main_submission_style/evaluation_pipeline_v2.pdf',
  'task-correlation': 'main_submission_style/task_and_correlation.pdf',
@@ -49,15 +51,8 @@ with pymupdf.open(supplement) as pdf:
   index,page=matches[0]
   if title not in ' '.join(page.get_text().split()):
    raise ValueError(f'Compiled appendix Table {table} no longer matches the expected example')
-  caption=page.search_for(f'Table {table}.')[0]
-  # Exclude review headers, line-number margins and page footers; keep the full
-  # caption, example, observations, scores and verification text unmodified.
-  words=[w for w in page.get_text('words') if 54<=w[0]<558 and caption.y0-1<=w[1] and w[3]<725]
-  clip=pymupdf.Rect(54,caption.y0-6,558,max(w[3] for w in words)+8)
-  size=save_image(page,f'appendix-{task}',clip)
-  examples[task]={**size,'table':table,'page':index+1,'title':title,
-   'image':f'assets/figures/appendix-{task}.webp','full_image':f'assets/figures/appendix-{task}.png',
-   'source_pdf':'paper_supplement.pdf','clip':list(clip)}
+  example=export_example(pdf,page,task,OUT/'assets/figures',title)
+  examples[task]={**example,'table':table,'page':index+1,'source_pdf':'paper_supplement.pdf'}
 (OUT/'data/examples.json').write_text(json.dumps(examples,indent=2)+'\n')
 main_pdf=PAPER/'main.pdf'
 sources['main.pdf']=hashlib.sha256(main_pdf.read_bytes()).hexdigest()
