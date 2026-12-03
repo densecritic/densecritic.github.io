@@ -1,5 +1,7 @@
 # DenseCritic project page
 
+Intended address: **https://densecritic.github.io/**, served from the `densecritic/densecritic.github.io` organization repository. The earlier personal-account Pages deployment is disabled pending that migration.
+
 A lightweight GitHub Pages research website inspired by OCELOT and Nerfies. The deployed website lives in `dist/` and uses plain HTML, CSS, and JavaScript with no runtime dependencies or build step.
 
 ## Preview
